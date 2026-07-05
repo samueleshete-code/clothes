@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Habesha House</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav__logo">Habesha<span>House</span></a>
+    <ul class="nav__links"><li><a href="products.html">Shop</a></li></ul>
+    <div class="nav__actions">
+      <span class="muted" style="font-size:13px">🔒 Secure Checkout</span>
+      <div class="icon-btn-wrap"><a href="cart.html" class="icon-btn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 3H2"/></svg></a><span class="nav__badge" data-cart-count style="display:none"></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero" style="padding:40px 0 30px">
+  <div class="container"><h1 style="font-size:32px">Checkout</h1><p class="breadcrumb"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / Checkout</p></div>
+</section>
+
+<div class="container">
+  <div class="checkout-layout">
+    <div>
+      <div class="checkout-card">
+        <h3><span class="step-num">1</span> Billing Information</h3>
+        <div class="form-row">
+          <div class="form-field"><label>Full Name</label><input type="text" required></div>
+          <div class="form-field"><label>Email Address</label><input type="email" required></div>
+        </div>
+        <div class="form-field"><label>Phone Number</label><input type="tel" required></div>
+      </div>
+
+      <div class="checkout-card">
+        <h3><span class="step-num">2</span> Shipping Address</h3>
+        <div class="form-field"><label>Street Address</label><input type="text" required></div>
+        <div class="form-row">
+          <div class="form-field"><label>City</label><input type="text" required></div>
+          <div class="form-field"><label>Country</label>
+            <select><option>Ethiopia</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Other</option></select>
+          </div>
+        </div>
+        <div class="form-field"><label>Order Notes (optional)</label><textarea rows="3" placeholder="Gift note, delivery instructions…"></textarea></div>
+      </div>
+
+      <div class="checkout-card">
+        <h3><span class="step-num">3</span> Delivery Method</h3>
+        <label class="radio-card is-selected"><input type="radio" name="delivery" checked> <div><b>Standard Shipping</b><div class="muted" style="font-size:12.5px">5–8 business days · $12.00</div></div></label>
+        <label class="radio-card"><input type="radio" name="delivery"> <div><b>Express Shipping</b><div class="muted" style="font-size:12.5px">2–3 business days · $28.00</div></div></label>
+      </div>
+
+      <div class="checkout-card">
+        <h3><span class="step-num">4</span> Payment Method</h3>
+        <label class="radio-card is-selected"><input type="radio" name="payment" checked> <div><b>Credit / Debit Card</b></div></label>
+        <label class="radio-card"><input type="radio" name="payment"> <div><b>PayPal</b></div></label>
+        <div class="credit-card-ui">
+          <div class="cc-row"><span>Habesha House Card</span><span>VISA</span></div>
+          <div class="cc-number" data-cc-preview>•••• •••• •••• ••••</div>
+          <div class="cc-row"><span data-cc-name-preview>CARD HOLDER</span><span data-cc-exp-preview>MM/YY</span></div>
+        </div>
+        <div class="form-field"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" data-cc-number></div>
+        <div class="form-row">
+          <div class="form-field"><label>Expiry</label><input type="text" placeholder="MM/YY" data-cc-exp></div>
+          <div class="form-field"><label>CVV</label><input type="text" placeholder="123" maxlength="4"></div>
+        </div>
+        <div class="form-field"><label>Name on Card</label><input type="text" placeholder="Full name" data-cc-name></div>
+      </div>
+    </div>
+
+    <aside class="summary-card">
+      <h3 style="font-size:18px;margin-bottom:16px">Order Summary</h3>
+      <div data-checkout-lines style="margin-bottom:16px"></div>
+      <div class="coupon-row"><input type="text" placeholder="Coupon code"><button class="btn btn--outline">Apply</button></div>
+      <div class="summary-row"><span>Subtotal</span><span data-co-subtotal>$0.00</span></div>
+      <div class="summary-row"><span>Shipping</span><span data-co-shipping>$12.00</span></div>
+      <div class="summary-row total"><span>Grand Total</span><span data-co-total>$0.00</span></div>
+      <button class="btn btn--primary btn--block" style="margin-top:18px" data-confirm-order>Confirm Order</button>
+      <p class="muted" style="font-size:11.5px;margin-top:10px;text-align:center">By placing your order you agree to our Terms & Returns Policy.</p>
+    </aside>
+  </div>
+</div>
+
+<div id="footer-mount"></div>
+<div class="toast-wrap"></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  function renderCheckoutSummary() {
+    const lines = cartLines();
+    document.querySelector("[data-checkout-lines]").innerHTML = lines.map(l => {
+      const p = getProduct(l.productId);
+      return p ? `<div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0"><span>${p.name} × ${l.qty}</span><span>${formatPrice(p.price*l.qty)}</span></div>` : "";
+    }).join("") || `<p class="muted" style="font-size:13px">Your cart is empty.</p>`;
+    const subtotal = cartSubtotal();
+    const shipping = lines.length ? 12 : 0;
+    document.querySelector("[data-co-subtotal]").textContent = formatPrice(subtotal);
+    document.querySelector("[data-co-total]").textContent = formatPrice(subtotal + shipping);
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    renderCheckoutSummary();
+    document.querySelectorAll(".radio-card").forEach(card => card.addEventListener("click", () => {
+      const group = card.querySelector("input").name;
+      document.querySelectorAll(`.radio-card input[name=${group}]`).forEach(i => i.closest(".radio-card").classList.remove("is-selected"));
+      card.classList.add("is-selected");
+      card.querySelector("input").checked = true;
+    }));
+    const ccNumber = document.querySelector("[data-cc-number]");
+    ccNumber?.addEventListener("input", () => {
+      const digits = ccNumber.value.replace(/\D/g,"").slice(0,16);
+      ccNumber.value = digits.replace(/(.{4})/g,"$1 ").trim();
+      const preview = digits.padEnd(16,"•").replace(/(.{4})/g,"$1 ").trim();
+      document.querySelector("[data-cc-preview]").textContent = preview;
+    });
+    document.querySelector("[data-cc-name]")?.addEventListener("input", (e) => {
+      document.querySelector("[data-cc-name-preview]").textContent = e.target.value.toUpperCase() || "CARD HOLDER";
+    });
+    document.querySelector("[data-cc-exp]")?.addEventListener("input", (e) => {
+      document.querySelector("[data-cc-exp-preview]").textContent = e.target.value || "MM/YY";
+    });
+    document.querySelector("[data-confirm-order]").addEventListener("click", () => {
+      if (!cartLines().length) { showToast("Your cart is empty.", "error"); return; }
+      writeLS(LS_CART, []);
+      updateNavBadges();
+      showToast("Order placed! A confirmation email is on its way.", "success");
+      setTimeout(() => location.href = "index.html", 1600);
+    });
+  });
+</script>
+<script src="js/app.js"></script>
+<script src="js/footer.js"></script>
+</body>
+</html>

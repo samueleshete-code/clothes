@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — Habesha House</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div class="topbar"><div class="container"><span>Handwoven in Ethiopia · Shipped worldwide</span><span><a href="contact.html">Track Order</a> &nbsp;|&nbsp; <a href="contact.html">Help</a></span></div></div>
+
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav__logo">Habesha<span>House</span></a>
+    <ul class="nav__links">
+      <li><a href="products.html">New Arrivals</a></li>
+      <li><a href="products.html?category=women-kemis">Women</a></li>
+      <li><a href="products.html?category=men-traditional">Men</a></li>
+      <li><a href="products.html?category=kids">Kids</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="icon-btn dark-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg></button>
+      <a href="account.html" class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
+      <div class="icon-btn-wrap"><a href="wishlist.html" class="icon-btn" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.2 2 4.5 5.7 4.1c2-.2 3.7.9 4.9 2.6C11.8 5 13.6 3.9 15.6 4.1c3.7.4 5.3 4.1 3.7 7.6C19.5 16.4 12 21 12 21z"/></svg></a><span class="nav__badge" data-wish-count style="display:none"></span></div>
+      <div class="icon-btn-wrap"><a href="cart.html" class="icon-btn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 3H2"/></svg></a><span class="nav__badge" data-cart-count style="display:none"></span></div>
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu"><div class="mobile-menu__close">&times;</div><a href="products.html">New Arrivals</a><a href="about.html">Our Story</a><a href="contact.html">Contact</a></div>
+<div class="overlay"></div>
+
+<section class="page-hero">
+  <div class="container"><h1>Your Cart</h1><p class="breadcrumb"><a href="index.html">Home</a> / Cart</p></div>
+</section>
+
+<div class="container">
+  <div class="cart-layout" data-cart-root>
+    <div>
+      <div data-cart-lines></div>
+      <div data-saved-wrap style="margin-top:40px;display:none">
+        <h3 style="font-size:18px;margin-bottom:16px">Saved for Later</h3>
+        <div data-saved-lines></div>
+      </div>
+      <a href="products.html" class="btn btn--outline" style="margin-top:20px">← Continue Shopping</a>
+    </div>
+    <aside class="summary-card">
+      <h3 style="font-size:18px;margin-bottom:16px">Order Summary</h3>
+      <div class="coupon-row">
+        <input type="text" placeholder="Coupon code (try TIBEB20)" data-coupon-input>
+        <button class="btn btn--outline" data-apply-coupon>Apply</button>
+      </div>
+      <div data-coupon-msg style="font-size:12.5px;margin-bottom:10px"></div>
+      <div class="summary-row"><span>Subtotal</span><span data-sum-subtotal>$0.00</span></div>
+      <div class="summary-row"><span>Discount</span><span data-sum-discount>-$0.00</span></div>
+      <div class="summary-row"><span>Shipping</span><span data-sum-shipping>$0.00</span></div>
+      <div class="summary-row"><span>Tax</span><span data-sum-tax>$0.00</span></div>
+      <div class="summary-row total"><span>Grand Total</span><span data-sum-total>$0.00</span></div>
+      <a href="checkout.html" class="btn btn--primary btn--block" style="margin-top:18px" data-checkout-btn>Proceed to Checkout</a>
+      <div class="payment-icons"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>PAYPAL</span></div>
+    </aside>
+  </div>
+
+  <div data-empty-cart style="display:none;text-align:center;padding:100px 0">
+    <h2 style="margin-bottom:14px">Your cart is empty</h2>
+    <p class="muted" style="margin-bottom:26px">Looks like you haven't added anything yet. Explore our new arrivals.</p>
+    <a href="products.html" class="btn btn--gold">Start Shopping</a>
+  </div>
+</div>
+
+<div id="footer-mount"></div>
+<div class="toast-wrap"></div>
+<button class="back-top" aria-label="Back to top">↑</button>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  let appliedCoupon = 0;
+
+  function cartLineHTML(l, saved) {
+    const p = getProduct(l.productId);
+    if (!p) return "";
+    return `
+    <div class="cart-line" data-line="${l.lineId}">
+      <a href="product.html?id=${p.id}"><img src="${p.images[0]}" alt="${p.name}"></a>
+      <div>
+        <a href="product.html?id=${p.id}" class="cart-line__name">${p.name}</a>
+        <div class="cart-line__meta">${COLOR_NAMES[l.color]||l.color} · Size ${l.size} · SKU ${p.sku}</div>
+        <div class="cart-line__actions">
+          ${saved ? "" : `<div class="qty-selector"><button data-qty-minus="${l.lineId}">−</button><input type="text" value="${l.qty}" readonly><button data-qty-plus="${l.lineId}">+</button></div>`}
+          <button class="link-btn" data-save-toggle="${l.lineId}">${saved ? "Move to cart" : "Save for later"}</button>
+          <button class="link-btn" data-remove="${l.lineId}">Remove</button>
+        </div>
+      </div>
+      <div class="cart-line__price">${formatPrice(p.price * l.qty)}</div>
+    </div>`;
+  }
+
+  function renderCart() {
+    const lines = cartLines();
+    const saved = savedLines();
+    const root = document.querySelector("[data-cart-root]");
+    const emptyEl = document.querySelector("[data-empty-cart]");
+
+    document.querySelector("[data-cart-lines]").innerHTML = lines.length
+      ? lines.map(l => cartLineHTML(l, false)).join("")
+      : `<div class="empty-state" style="padding:40px 0">No items in your cart yet.</div>`;
+
+    const savedWrap = document.querySelector("[data-saved-wrap]");
+    savedWrap.style.display = saved.length ? "block" : "none";
+    document.querySelector("[data-saved-lines]").innerHTML = saved.map(l => cartLineHTML(l, true)).join("");
+
+    root.style.display = (lines.length || saved.length) ? "grid" : "none";
+    emptyEl.style.display = (lines.length || saved.length) ? "none" : "block";
+
+    const subtotal = cartSubtotal();
+    const discount = subtotal * appliedCoupon;
+    const shipping = lines.length ? (subtotal - discount > 150 ? 0 : SHIPPING_FLAT) : 0;
+    const tax = (subtotal - discount) * TAX_RATE;
+    const total = Math.max(0, subtotal - discount + shipping + tax);
+
+    document.querySelector("[data-sum-subtotal]").textContent = formatPrice(subtotal);
+    document.querySelector("[data-sum-discount]").textContent = `-${formatPrice(discount)}`;
+    document.querySelector("[data-sum-shipping]").textContent = shipping === 0 ? "Free" : formatPrice(shipping);
+    document.querySelector("[data-sum-tax]").textContent = formatPrice(tax);
+    document.querySelector("[data-sum-total]").textContent = formatPrice(total);
+    document.querySelector("[data-checkout-btn]").classList.toggle("btn--disabled", lines.length === 0);
+    if (!lines.length) document.querySelector("[data-checkout-btn]").setAttribute("style", "margin-top:18px;opacity:.5;pointer-events:none");
+  }
+
+  document.addEventListener("click", (e) => {
+    const minus = e.target.closest("[data-qty-minus]");
+    const plus = e.target.closest("[data-qty-plus]");
+    const remove = e.target.closest("[data-remove]");
+    const saveToggle = e.target.closest("[data-save-toggle]");
+    if (minus) { const c = getCart(); const l = c.find(x=>x.lineId===minus.dataset.qtyMinus); if (l) updateCartQty(l.lineId, l.qty-1); renderCart(); }
+    if (plus) { const c = getCart(); const l = c.find(x=>x.lineId===plus.dataset.qtyPlus); if (l) updateCartQty(l.lineId, l.qty+1); renderCart(); }
+    if (remove) { removeFromCart(remove.dataset.remove); renderCart(); showToast("Item removed from cart"); }
+    if (saveToggle) { toggleSaveForLater(saveToggle.dataset.saveToggle); renderCart(); }
+  });
+
+  document.querySelector("[data-apply-coupon]").addEventListener("click", () => {
+    const code = document.querySelector("[data-coupon-input]").value.trim().toUpperCase();
+    const msg = document.querySelector("[data-coupon-msg]");
+    if (COUPONS[code]) {
+      appliedCoupon = COUPONS[code];
+      msg.style.color = "var(--success)";
+      msg.textContent = `Coupon applied: ${Math.round(appliedCoupon*100)}% off`;
+    } else {
+      appliedCoupon = 0;
+      msg.style.color = "var(--danger)";
+      msg.textContent = "Invalid coupon code.";
+    }
+    renderCart();
+  });
+
+  document.addEventListener("DOMContentLoaded", renderCart);
+  document.addEventListener("DOMContentLoaded", () => { const orig = saveCart; window.saveCart = function(c){ orig(c); renderCart(); }; });
+</script>
+<script src="js/app.js"></script>
+<script src="js/footer.js"></script>
+</body>
+</html>

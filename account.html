@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — Habesha House</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/animations.css">
+<style>
+  .acc-layout{ display:grid; grid-template-columns:220px 1fr; gap:36px; padding:50px 0 90px; }
+  .acc-nav a{ display:block; padding:12px 14px; border-radius:8px; font-size:14px; margin-bottom:4px; }
+  .acc-nav a.is-active{ background:var(--black); color:var(--white); }
+  .acc-panel{ display:none; }
+  .acc-panel.is-active{ display:block; }
+  .order-row{ display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--line); font-size:13.5px; align-items:center; }
+  @media (max-width:760px){ .acc-layout{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="nav__logo">Habesha<span>House</span></a>
+    <ul class="nav__links"><li><a href="products.html">Shop</a></li><li><a href="about.html">Our Story</a></li><li><a href="contact.html">Contact</a></li></ul>
+    <div class="nav__actions">
+      <div class="icon-btn-wrap"><a href="cart.html" class="icon-btn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6L4 3H2"/></svg></a><span class="nav__badge" data-cart-count style="display:none"></span></div>
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu"><div class="mobile-menu__close">&times;</div><a href="products.html">Shop</a></div>
+<div class="overlay"></div>
+
+<section class="page-hero"><div class="container"><h1>My Account</h1><p class="breadcrumb"><a href="index.html">Home</a> / Account</p></div></section>
+
+<div class="container">
+  <!-- Logged-out state: login / register -->
+  <div id="loggedOutView" class="split" style="padding:60px 0;align-items:flex-start">
+    <div class="checkout-card">
+      <h3 style="margin-bottom:18px">Login</h3>
+      <form data-validate data-success-msg="Welcome back!">
+        <div class="form-field"><label>Email</label><input type="email" required></div>
+        <div class="form-field"><label>Password</label><input type="password" required></div>
+        <button class="btn btn--primary btn--block" type="submit" id="loginBtn">Log In</button>
+      </form>
+    </div>
+    <div class="checkout-card">
+      <h3 style="margin-bottom:18px">Create an Account</h3>
+      <form data-validate data-success-msg="Account created — welcome to Habesha House!">
+        <div class="form-row">
+          <div class="form-field"><label>First Name</label><input type="text" required></div>
+          <div class="form-field"><label>Last Name</label><input type="text" required></div>
+        </div>
+        <div class="form-field"><label>Email</label><input type="email" required></div>
+        <div class="form-field"><label>Password</label><input type="password" required></div>
+        <button class="btn btn--outline btn--block" type="submit" id="registerBtn">Register</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Logged-in state -->
+  <div id="loggedInView" class="acc-layout" style="display:none">
+    <nav class="acc-nav">
+      <a href="#" data-acc-tab="profile" class="is-active">Profile</a>
+      <a href="#" data-acc-tab="orders">Order History</a>
+      <a href="#" data-acc-tab="addresses">Saved Addresses</a>
+      <a href="#" data-acc-tab="wishlist">Wishlist</a>
+      <a href="#" data-acc-tab="settings">Settings</a>
+      <a href="#" id="logoutBtn">Logout</a>
+    </nav>
+    <div>
+      <div class="acc-panel is-active" data-acc-panel="profile">
+        <div class="checkout-card">
+          <h3 style="margin-bottom:18px">Profile</h3>
+          <div class="form-row"><div class="form-field"><label>First Name</label><input type="text" value="Selam"></div><div class="form-field"><label>Last Name</label><input type="text" value="Tesfaye"></div></div>
+          <div class="form-field"><label>Email</label><input type="email" value="selam@example.com"></div>
+          <button class="btn btn--primary">Save Changes</button>
+        </div>
+      </div>
+      <div class="acc-panel" data-acc-panel="orders">
+        <div class="checkout-card">
+          <h3 style="margin-bottom:8px">Order History</h3>
+          <div class="order-row"><span>#ETH-10234 · Jun 18, 2026</span><span>2 items · $310.00</span><span style="color:var(--success)">Delivered</span></div>
+          <div class="order-row"><span>#ETH-10198 · May 2, 2026</span><span>1 item · $175.00</span><span style="color:var(--success)">Delivered</span></div>
+          <div class="order-row"><span>#ETH-10101 · Mar 21, 2026</span><span>3 items · $540.00</span><span class="muted">In Transit</span></div>
+        </div>
+      </div>
+      <div class="acc-panel" data-acc-panel="addresses">
+        <div class="checkout-card">
+          <h3 style="margin-bottom:14px">Saved Addresses</h3>
+          <div class="radio-card is-selected"><div><b>Home</b><div class="muted" style="font-size:12.5px">Bole Road, Addis Ababa, Ethiopia</div></div></div>
+          <div class="radio-card"><div><b>Office</b><div class="muted" style="font-size:12.5px">Kazanchis, Addis Ababa, Ethiopia</div></div></div>
+          <button class="btn btn--outline">+ Add New Address</button>
+        </div>
+      </div>
+      <div class="acc-panel" data-acc-panel="wishlist">
+        <div class="grid" data-acc-wishlist-grid></div>
+      </div>
+      <div class="acc-panel" data-acc-panel="settings">
+        <div class="checkout-card">
+          <h3 style="margin-bottom:14px">Settings</h3>
+          <div class="form-field"><label>Change Password</label><input type="password" placeholder="New password"></div>
+          <label class="filter-check"><input type="checkbox" checked> Email me about sales and new arrivals</label>
+          <label class="filter-check"><input type="checkbox"> SMS order updates</label>
+          <button class="btn btn--primary" style="margin-top:14px">Update Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-mount"></div>
+<div class="toast-wrap"></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  document.getElementById("loginBtn").addEventListener("click", () => setTimeout(showAccount, 300));
+  document.getElementById("registerBtn").addEventListener("click", () => setTimeout(showAccount, 300));
+  function showAccount() {
+    document.getElementById("loggedOutView").style.display = "none";
+    document.getElementById("loggedInView").style.display = "grid";
+    renderGrid(document.querySelector("[data-acc-wishlist-grid]"), getWishlist().map(getProduct).filter(Boolean));
+  }
+  document.getElementById("logoutBtn").addEventListener("click", (e) => {
+    e.preventDefault();
+    document.getElementById("loggedInView").style.display = "none";
+    document.getElementById("loggedOutView").style.display = "grid";
+    showToast("You've been logged out.");
+  });
+  document.querySelectorAll("[data-acc-tab]").forEach(tab => tab.addEventListener("click", (e) => {
+    e.preventDefault();
+    document.querySelectorAll("[data-acc-tab]").forEach(t => t.classList.remove("is-active"));
+    tab.classList.add("is-active");
+    const name = tab.dataset.accTab;
+    document.querySelectorAll("[data-acc-panel]").forEach(p => p.classList.toggle("is-active", p.dataset.accPanel === name));
+  }));
+</script>
+<script src="js/app.js"></script>
+<script src="js/footer.js"></script>
+</body>
+</html>
